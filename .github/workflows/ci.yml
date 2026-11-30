@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run unit & CLI tests
+        run: npm test
+      - name: Smoke-test CLI flags
+        run: |
+          node bin/cli.mjs --version
+          node bin/cli.mjs --help > /dev/null
+          node bin/cli.mjs --demo --json > /dev/null
+          node bin/cli.mjs eac --preset fpif > /dev/null
+          node bin/cli.mjs es --preset epc --json > /dev/null
+          node bin/cli.mjs var --preset dod > /dev/null
+          node bin/cli.mjs fpif --preset fpif --json > /dev/null
+          node bin/cli.mjs presets --json > /dev/null
+          node bin/cli.mjs sample dod --csv | node bin/cli.mjs report -i - --json > /dev/null

@@ -1,0 +1,43 @@
+{
+  "name": "ansi-eia-748-evm-cpi-eac-ipmdar-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency, 100% offline Node.js CLI & ESM library for ANSI/EIA-748 Earned Value Management (EVM) & DoD IPMDAR: BigInt integer-cent WBS Control Account ledger (BAC, PV/BCWS, EV/BCWP, AC/ACWP, CV, SV, CPI, SPI, CR, CBB = PMB + MR + UB tie-out, DCMA <15% LOE check), all 4 statutory EAC formulas, TCPI_BAC/TCPI_EAC & DCMA >1.10 / +0.10 unachievable recovery red-flag gate, Walt Lipke Earned Schedule (ES, SV(t), SPI(t), IEAC(t), TSPI), VAR threshold triggers, and FPIF Point of Total Assumption (PTA) + OTB/TAB simulation.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./engine": "./src/engine.mjs",
+    "./presets": "./src/presets.mjs",
+    "./formatters": "./src/formatters.mjs"
+  },
+  "bin": {
+    "evm-audit": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "evm",
+    "earned-value-management",
+    "ansi-eia-748",
+    "ipmdar",
+    "govcon",
+    "dcma",
+    "project-management",
+    "earned-schedule",
+    "cli",
+    "nodejs",
+    "local-first",
+    "zero-dependency"
+  ],
+  "author": "hanzili",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://evm.hanzilla.co",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hanzili/ansi-eia-748-evm-cpi-eac-ipmdar-cli.git"
+  }
+}
